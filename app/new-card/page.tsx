@@ -49,7 +49,7 @@ export default function NewCard() {
       <div>
         <h4 className="font-bold text-blue-900 text-sm uppercase tracking-wide">Status inicial: A Fazer</h4>
         <p className="text-blue-800 text-sm mt-1 leading-relaxed">
-          Todo card novo é criado automaticamente na coluna <span className="font-semibold">'A fazer'</span>. Você
+          Todo card novo é criado automaticamente na coluna <span className="font-semibold">&apos;A fazer&apos;</span>. Você
           pode movê-lo depois.
         </p>
       </div>
