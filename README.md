@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AU Frontend
 
-## Getting Started
+Frontend do desafio AU, construído com Next.js (App Router), React, TypeScript e Tailwind CSS.
 
-First, run the development server:
+O projeto possui três áreas principais:
+- Board Kanban
+- Criação de novo card
+- Dashboard com indicadores e gráficos
+
+## Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- TanStack React Query
+- Chart.js / react-chartjs-2
+
+## Pré-requisitos
+
+- Node.js `>= 20.9.0`
+- npm (recomendado, pois o projeto usa `package-lock.json`)
+- Backend da API rodando localmente em `http://localhost:3001`
+
+## Como executar localmente (desenvolvimento)
+
+1. Instale as dependências:
+
+```bash
+npm install
+```
+
+2. Garanta que o backend esteja rodando na porta `3001`.
+
+3. Inicie o frontend em modo de desenvolvimento:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Acesse no navegador:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts disponíveis
 
-## Learn More
+- `npm run dev`: inicia o servidor Next.js em modo de desenvolvimento.
+- `npm run build`: gera o build de produção.
+- `npm run start`: inicia a aplicação com o build de produção.
+- `npm run lint`: executa o ESLint.
 
-To learn more about Next.js, take a look at the following resources:
+## Variáveis de ambiente
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Atualmente, este frontend **não exige variáveis de ambiente obrigatórias** para funcionar.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Importante: as chamadas para a API estão hardcoded para `http://localhost:3001` no código das páginas principais (`board`, `new-card` e `dashboard`).  
+Se o backend estiver em outra URL/porta, as requisições irão falhar.
 
-## Deploy on Vercel
+## Endpoints esperados do backend
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Para o fluxo completo funcionar em desenvolvimento, o frontend consome:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET /tasks/kanban`
+- `POST /tasks`
+- `GET /tasks/dashboard`
+- `GET /tasks/history`
+
+Base URL esperada: `http://localhost:3001`
+
+## Resolução de problemas
+
+- Erro de carregamento no board/dashboard:
+  - verifique se a API está no ar em `http://localhost:3001`.
+- Falha ao criar card:
+  - confirme se o endpoint `POST /tasks` existe e aceita JSON.
+- Problemas de instalação:
+  - valide a versão do Node (`node -v`) e use Node `>= 20.9.0`.
+- Porta do frontend ocupada:
+  - o Next pode sugerir outra porta automaticamente; use a URL exibida no terminal.
