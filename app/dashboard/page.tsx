@@ -102,7 +102,7 @@ export default function Dashboard() {
     }
   }
 
-  const traductionTable = {
+  const traductionTable: Record<string, string> = {
     TODO: "A FAZER",
     IN_PROGRESS: "EM ANDAMENTO",
     DONE: "CONCLUÍDO"
