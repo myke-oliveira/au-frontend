@@ -7,8 +7,6 @@ export function Header() {
   const pathName = usePathname()
 
   function getClassName(path: string) {
-    console.log(path)
-    console.log(pathName)
     const activeClassName = "flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg hover:bg-indigo-100 transition-colors";
     const inactivaClassName = "flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
     return pathName === path ? activeClassName : inactivaClassName;

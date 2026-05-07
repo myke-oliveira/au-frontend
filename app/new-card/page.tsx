@@ -9,7 +9,6 @@ export default function NewCard() {
   const maxLength = 500
 
   async function handleSubmit(formData: FormData) {
-    console.log(formData)
 
     const data = {
       title: formData.get('title'),

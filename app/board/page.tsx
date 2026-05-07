@@ -1,6 +1,7 @@
 'use client'
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { Header } from "../components/Header";
 import TaskCard from "../components/TaskCard";
 
@@ -27,8 +28,6 @@ export default function Board() {
     queryKey: ['kanban'],
     queryFn: fetchTasks,
   });
-
-  console.log({ tasks })
 
   const todoTasks = tasks?.TODO || [];
   const inProgressTasks = tasks?.IN_PROGRESS || [];
@@ -60,11 +59,12 @@ export default function Board() {
           ))}
 
           {/* Botão Adicionar */}
-          <button
+          <Link
+            href="new-card"
             className="w-full py-2 flex items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-indigo-400 hover:text-indigo-500 transition-all font-medium text-sm">
             <img src="plus-simple.svg" alt="" className="w-4 h-4" />
             Adicionar card
-          </button>
+          </Link>
         </div>
       </section>
 
