@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "../components/Header";
+import HistoryTaskCard from "../components/HistoryTaskCard";
 
 interface Dashboard {
   total: number,
@@ -13,6 +14,20 @@ interface Dashboard {
 
 async function fetchDashboard(): Promise<Dashboard> {
   const res = await fetch("http://localhost:3001/tasks/dashboard")
+  return res.json()
+}
+
+interface Task {
+  id: string,
+  title: string,
+  description: string,
+  status: string,
+  createdAt: string,
+  updatedAt: string
+}
+
+async function fetchTaskHistory(): Promise<Task[]> {
+  const res = await fetch("http://localhost:3001/tasks/history")
   return res.json()
 }
 
@@ -29,6 +44,11 @@ export default function Dashboard() {
     todoPercentage = (dashboardTasks?.TODO ?? 0) / dashboardTasks.total * 100
     inProgressPercentage = (dashboardTasks?.IN_PROGRESS ?? 0) / dashboardTasks.total * 100
   }
+
+  const { } = useQuery<Task[]>({
+    queryKey: ['taskhistory'],
+    queryFn: fetchTaskHistory
+  });
 
   return <>
     <Header />
@@ -134,20 +154,7 @@ export default function Dashboard() {
 
       {/* Quarta Linha: Cards Recentes */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-gray-800">Cards recentes</h3>
-          <a href="#" className="flex items-center gap-1 text-indigo-600 font-semibold text-sm hover:underline">
-            Ver todos
-            <img src="arrow-right.svg" alt="" className="w-4 h-4" />
-          </a>
-        </div>
-        <div className="p-6 flex items-center justify-between bg-indigo-50/30">
-          <div>
-            <h4 className="font-bold text-gray-900">Refatoração Backend PHP</h4>
-            <p className="text-sm text-gray-500">Migrar queries SQL puras para o Eloquent ORM.</p>
-          </div>
-          <span className="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold rounded-full">EM ANDAMENTO</span>
-        </div>
+        <HistoryTaskCard title="Refatoração Backend PHP" description="Migrar queries SQL puras para o Eloquent ORM." status="EM ANDAMENTO" />
       </div>
     </main >
   </>
