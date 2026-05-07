@@ -2,7 +2,6 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { Header } from "../components/Header";
 import TaskCard from "../components/TaskCard";
 
 interface Task {
@@ -36,7 +35,7 @@ export default function Board() {
   const totalTasks = todoTasks.length + inProgressTasks.length + doneTasks.length
 
 
-  return <><Header /><main className="max-w-7xl mx-auto p-8">
+  return <main className="max-w-7xl mx-auto p-8">
     {/*  Page Title */}
     <div className="mb-8">
       <h2 className="text-3xl font-bold text-gray-900">Board de Tarefas</h2>
@@ -97,5 +96,5 @@ export default function Board() {
       </section>
 
     </div>
-  </main></>
+  </main>
 }
