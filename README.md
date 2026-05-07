@@ -20,7 +20,7 @@ O projeto possui três áreas principais:
 
 - Node.js `>= 20.9.0`
 - npm (recomendado, pois o projeto usa `package-lock.json`)
-- Backend da API rodando localmente em `http://localhost:3001`
+- Backend da API acessível na URL configurada em `NEXT_PUBLIC_API_URL` (padrão recomendado: `http://localhost:3001`)
 
 ## Como executar localmente (desenvolvimento)
 
@@ -30,15 +30,21 @@ O projeto possui três áreas principais:
 npm install
 ```
 
-2. Garanta que o backend esteja rodando na porta `3001`.
+2. Na raiz do projeto, crie o arquivo `.env` com a URL base da API (sem barra no final):
 
-3. Inicie o frontend em modo de desenvolvimento:
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+3. Garanta que o backend esteja rodando e acessível nessa URL.
+
+4. Inicie o frontend em modo de desenvolvimento:
 
 ```bash
 npm run dev
 ```
 
-4. Acesse no navegador:
+5. Acesse no navegador:
 
 ```text
 http://localhost:3000
@@ -53,26 +59,30 @@ http://localhost:3000
 
 ## Variáveis de ambiente
 
-Atualmente, este frontend **não exige variáveis de ambiente obrigatórias** para funcionar.
+| Variável | Obrigatória | Descrição |
+|----------|-------------|-----------|
+| `NEXT_PUBLIC_API_URL` | Sim | URL base do backend (ex.: `http://localhost:3001`). Usada em `board`, `new-card` e `dashboard` para montar as rotas (`/tasks`, `/tasks/kanban`, etc.). |
 
-Importante: as chamadas para a API estão hardcoded para `http://localhost:3001` no código das páginas principais (`board`, `new-card` e `dashboard`).  
-Se o backend estiver em outra URL/porta, as requisições irão falhar.
+Como o prefixo é `NEXT_PUBLIC_`, o valor fica disponível no cliente e é fixado no **build** em produção. Depois de alterar `.env`, reinicie o `npm run dev` ou gere um novo build.
+
+Não commite segredos em `.env`: o repositório ignora `.env*` (exceto `.env.example`, se existir).
 
 ## Endpoints esperados do backend
 
-Para o fluxo completo funcionar em desenvolvimento, o frontend consome:
+Para o fluxo completo funcionar em desenvolvimento, o frontend consome (em relação a `NEXT_PUBLIC_API_URL`):
 
 - `GET /tasks/kanban`
 - `POST /tasks`
+- `PATCH /tasks/:id` (movimentação de tarefas no board)
 - `GET /tasks/dashboard`
 - `GET /tasks/history`
-
-Base URL esperada: `http://localhost:3001`
 
 ## Resolução de problemas
 
 - Erro de carregamento no board/dashboard:
-  - verifique se a API está no ar em `http://localhost:3001`.
+  - confira `NEXT_PUBLIC_API_URL` no `.env` e se a API responde nessa base.
+- `undefined` na URL das requisições:
+  - defina `NEXT_PUBLIC_API_URL` e reinicie o servidor de desenvolvimento.
 - Falha ao criar card:
   - confirme se o endpoint `POST /tasks` existe e aceita JSON.
 - Problemas de instalação:
