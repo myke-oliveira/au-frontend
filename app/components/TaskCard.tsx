@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface PropsInterface {
   title: string;
   description: string;
@@ -10,7 +12,7 @@ export default function TaskCard({ title, description, date }: PropsInterface) {
     <h4 className="font-bold text-gray-800 mb-2">{title}</h4>
     <p className="text-gray-600 text-sm mb-4">{description}</p>
     <div className="flex items-center text-xs text-gray-400 font-medium">
-      <img src="calendar.svg" alt="" className="w-3.5 h-3.5 mr-1.5" />
+      <Image src="calendar.svg" alt="" className="w-3.5 h-3.5 mr-1.5" />
       {date.toLocaleDateString()}
     </div>
   </div>

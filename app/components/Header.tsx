@@ -1,5 +1,6 @@
 'use client'
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -17,7 +18,7 @@ export function Header() {
       <div className="flex items-center gap-3">
         {/* Logotipo SVG */}
         <div className="w-10 h-10">
-          <img src="logo.svg" alt="Logo" className="w-full h-full" />
+          <Image src="logo.svg" alt="Logo" className="w-full h-full" />
         </div>
         <h1 className="text-xl font-bold tracking-tight text-indigo-900">Academia do Universitário</h1>
       </div>
@@ -25,17 +26,17 @@ export function Header() {
       <nav className="flex items-center gap-4">
         <Link href="board"
           className={getClassName("/board")}>
-          <img src="board.svg" alt="" className="w-5 h-5" />
+          <Image src="board.svg" alt="" className="w-5 h-5" />
           <span>Board</span>
         </Link>
         <Link href="new-card"
           className={getClassName("/new-card")}>
-          <img src="plus.svg" alt="" className="w-5 h-5" />
+          <Image src="plus.svg" alt="" className="w-5 h-5" />
           <span>Novo Card</span>
         </Link>
         <Link href="dashboard"
           className={getClassName("/dashboard")}>
-          <img src="dashboard.svg" alt="" className="w-5 h-5" />
+          <Image src="dashboard.svg" alt="" className="w-5 h-5" />
           <span>Dashboard</span>
         </Link>
       </nav>
