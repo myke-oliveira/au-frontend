@@ -1,8 +1,30 @@
 'use client'
 
 import { useQuery } from "@tanstack/react-query";
+import {
+  ArcElement,
+  BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale, // Importante para o Doughnut
+  Title,
+  Tooltip,
+} from 'chart.js';
+import { Bar, Doughnut } from "react-chartjs-2";
 import { Header } from "../components/Header";
 import HistoryTaskCard from "../components/HistoryTaskCard";
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+);
+
 
 interface Dashboard {
   total: number,
@@ -32,7 +54,7 @@ async function fetchTaskHistory(): Promise<Task[]> {
 }
 
 export default function Dashboard() {
-  const { data: dashboardTasks, isLoading, isError } = useQuery<Dashboard>({
+  const { data: dashboardTasks } = useQuery<Dashboard>({
     queryKey: ['dashboard'],
     queryFn: fetchDashboard
   });
@@ -45,10 +67,46 @@ export default function Dashboard() {
     inProgressPercentage = (dashboardTasks?.IN_PROGRESS ?? 0) / dashboardTasks.total * 100
   }
 
-  const { } = useQuery<Task[]>({
+  const { data: historyTasks } = useQuery<Task[]>({
     queryKey: ['taskhistory'],
     queryFn: fetchTaskHistory
   });
+
+  const doughnutContent = {
+    data: {
+      datasets: [{
+        data: [dashboardTasks?.TODO ?? 0, dashboardTasks?.IN_PROGRESS ?? 0, dashboardTasks?.DONE ?? 0],
+        backgroundColor: ['#D1D5DB', '#6366F1', '#22C55E'],
+        borderWidth: 0
+      }]
+    },
+    options: { cutout: '75%', plugins: { legend: { display: false } } }
+  }
+
+  const barContet = {
+    data: {
+      labels: ['A Fazer', 'Em Andamento', 'Concluído'],
+      datasets: [{
+        data: [dashboardTasks?.TODO ?? 0, dashboardTasks?.IN_PROGRESS ?? 0, dashboardTasks?.DONE ?? 0],
+        backgroundColor: ['#D1D5DB', '#6366F1', '#22C55E'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      scales: {
+        y: { display: false },
+        x: { grid: { display: false } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  }
+
+  const traductionTable = {
+    TODO: "A FAZER",
+    IN_PROGRESS: "EM ANDAMENTO",
+    DONE: "CONCLUÍDO"
+  }
 
   return <>
     <Header />
@@ -88,7 +146,7 @@ export default function Dashboard() {
           <img src="done.svg" alt="" className="w-8 h-8 mb-4 text-green-500" />
           <span className="text-4xl font-bold text-gray-900">{dashboardTasks?.DONE}</span>
           <h3 className="text-sm font-semibold text-gray-500 uppercase mt-1">Concluídos</h3>
-          <p className="text-xs text-gray-400">{dashboardTasks?.concludedPercentage}% do total</p>
+          <p className="text-xs text-gray-400">{dashboardTasks?.concludedPercentage.toFixed(0)}% do total</p>
         </div>
       </div>
 
@@ -102,23 +160,23 @@ export default function Dashboard() {
           </div>
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="w-48 h-48">
-              <canvas id="chartSetores"></canvas>
+              <Doughnut {...doughnutContent} />
             </div>
             <div className="flex-1 space-y-3 w-full">
               <div className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
                 <div className="flex items-center gap-2 text-sm font-medium"><span
                   className="w-3 h-3 rounded-full bg-gray-300"></span> A Fazer</div>
-                <span className="font-bold">{dashboardTasks?.TODO} ({todoPercentage.toFixed(2)}%)</span>
+                <span className="font-bold">{dashboardTasks?.TODO} ({todoPercentage.toFixed(1)}%)</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded-lg bg-indigo-50">
                 <div className="flex items-center gap-2 text-sm font-medium"><span
                   className="w-3 h-3 rounded-full bg-indigo-500"></span> Em Andamento</div>
-                <span className="font-bold text-indigo-700">2 ({inProgressPercentage.toFixed(2)}%)</span>
+                <span className="font-bold text-indigo-700">2 ({inProgressPercentage.toFixed(1)}%)</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded-lg bg-green-50">
                 <div className="flex items-center gap-2 text-sm font-medium"><span
                   className="w-3 h-3 rounded-full bg-green-500"></span> Concluído</div>
-                <span className="font-bold text-green-700">2 ({dashboardTasks?.concludedPercentage.toFixed(2) ?? 0}%)</span>
+                <span className="font-bold text-green-700">2 ({dashboardTasks?.concludedPercentage.toFixed(1) ?? 0}%)</span>
               </div>
             </div>
           </div>
@@ -131,7 +189,7 @@ export default function Dashboard() {
             <h3 className="font-bold text-gray-700">Cards por coluna</h3>
           </div>
           <div className="h-48">
-            <canvas id="chartColunas"></canvas>
+            <Bar {...barContet} />
           </div>
         </div>
       </div>
@@ -154,7 +212,9 @@ export default function Dashboard() {
 
       {/* Quarta Linha: Cards Recentes */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <HistoryTaskCard title="Refatoração Backend PHP" description="Migrar queries SQL puras para o Eloquent ORM." status="EM ANDAMENTO" />
+        {historyTasks?.map(({ id, title, description, status }) => (
+          <HistoryTaskCard key={id} title={title} description={description} status={traductionTable[status] ?? ''} />
+        ))}
       </div>
     </main >
   </>
