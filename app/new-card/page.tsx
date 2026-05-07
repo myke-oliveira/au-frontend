@@ -32,7 +32,7 @@ export default function NewCard() {
     <main className="max-w-3xl mx-auto py-12 px-6">
 
       <div className="relative mb-10">
-        <Link href="board.html"
+        <Link href="board"
           className="lg:absolute lg:-left-16 lg:top-1 p-2 text-gray-400 hover:text-indigo-600 transition-colors"
           title="Voltar ao board">
           <img src="arrow-left.svg" alt="Voltar" className="w-6 h-6" />
@@ -90,10 +90,10 @@ export default function NewCard() {
           </div>
 
           <div className="flex items-center justify-between pt-6 border-t border-gray-100">
-            <button type="button"
+            <Link href="board" type="button"
               className="px-6 py-2.5 text-gray-500 font-bold hover:text-red-500 transition-colors uppercase text-sm tracking-widest">
               Cancelar
-            </button>
+            </Link>
 
             <button type="submit"
               className="flex items-center gap-3 px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 active:transform active:scale-95 transition-all shadow-lg shadow-indigo-200 uppercase text-sm tracking-widest">

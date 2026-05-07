@@ -1,6 +1,19 @@
+'use client'
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Header() {
+  const pathName = usePathname()
+
+  function getClassName(path: string) {
+    console.log(path)
+    console.log(pathName)
+    const activeClassName = "flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg hover:bg-indigo-100 transition-colors";
+    const inactivaClassName = "flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
+    return pathName === path ? activeClassName : inactivaClassName;
+
+  }
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
       <div className="flex items-center gap-3">
@@ -13,17 +26,17 @@ export function Header() {
 
       <nav className="flex items-center gap-4">
         <Link href="board"
-          className="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg hover:bg-indigo-100 transition-colors">
+          className={getClassName("/board")}>
           <img src="board.svg" alt="" className="w-5 h-5" />
           <span>Board</span>
         </Link>
         <Link href="new-card"
-          className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors">
+          className={getClassName("/new-card")}>
           <img src="plus.svg" alt="" className="w-5 h-5" />
           <span>Novo Card</span>
         </Link>
         <Link href="dashboard"
-          className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors">
+          className={getClassName("/dashboard")}>
           <img src="dashboard.svg" alt="" className="w-5 h-5" />
           <span>Dashboard</span>
         </Link>
