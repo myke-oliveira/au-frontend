@@ -35,7 +35,7 @@ export default function NewCard() {
       <Link href="board"
         className="lg:absolute lg:-left-16 lg:top-1 p-2 text-gray-400 hover:text-indigo-600 transition-colors"
         title="Voltar ao board">
-        <Image src="arrow-left.svg" alt="Voltar" className="w-6 h-6" />
+        <Image src="arrow-left.svg" alt="Voltar" className="w-6 h-6" width={0} height={0} />
       </Link>
 
       <h2 className="text-3xl font-bold text-gray-900 leading-tight">Criar novo card</h2>
@@ -44,7 +44,7 @@ export default function NewCard() {
 
     <div className="bg-blue-50 border border-blue-100 rounded-xl p-5 flex gap-4 mb-8">
       <div className="shrink-0 w-6 h-6 mt-0.5">
-        <Image src="board.svg" alt="Info" className="w-full h-full text-blue-600" />
+        <Image src="board.svg" alt="Info" className="w-full h-full text-blue-600" width={0} height={0} />
       </div>
       <div>
         <h4 className="font-bold text-blue-900 text-sm uppercase tracking-wide">Status inicial: A Fazer</h4>
@@ -61,7 +61,7 @@ export default function NewCard() {
         <div className="space-y-2">
           <label htmlFor="titulo"
             className="flex items-center gap-2 text-sm font-semibold text-gray-700 uppercase tracking-wider">
-            <Image src="title-icon.svg" alt="" className="w-4 h-4 opacity-60" />
+            <Image src="title-icon.svg" alt="" className="w-4 h-4 opacity-60" width={0} height={0} />
             <span>Título</span>
             <span className="text-red-500" aria-hidden="true">*</span>
           </label>
@@ -73,7 +73,7 @@ export default function NewCard() {
         <div className="space-y-2 relative">
           <label htmlFor="descricao"
             className="flex items-center gap-2 text-sm font-semibold text-gray-700 uppercase tracking-wider">
-            <Image src="description-icon.svg" alt="" className="w-4 h-4 opacity-60" />
+            <Image src="description-icon.svg" alt="" className="w-4 h-4 opacity-60" width={0} height={0} />
             <span>Descrição</span>
             <span className="text-red-500" aria-hidden="true">*</span>
           </label>
@@ -97,7 +97,7 @@ export default function NewCard() {
 
           <button type="submit"
             className="flex items-center gap-3 px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 active:transform active:scale-95 transition-all shadow-lg shadow-indigo-200 uppercase text-sm tracking-widest">
-            <Image src="board.svg" alt="" className="w-5 h-5" />
+            <Image src="board.svg" alt="" className="w-5 h-5" width={0} height={0} />
             Criar card
           </button>
         </div>

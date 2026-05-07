@@ -120,28 +120,28 @@ export default function Dashboard() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {/*  Total  */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-        <Image src="total.svg" alt="" className="w-8 h-8 mb-4" />
+        <Image src="total.svg" alt="" className="w-8 h-8 mb-4" width={0} height={0} />
         <span className="text-4xl font-bold text-gray-900">{dashboardTasks?.total}</span>
         <h3 className="text-sm font-semibold text-gray-500 uppercase mt-1">Total de Cards</h3>
         <p className="text-xs text-gray-400">No board</p>
       </div>
       {/*  A Fazer  */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-        <Image src="todo.svg" alt="" className="w-8 h-8 mb-4" />
+        <Image src="todo.svg" alt="" className="w-8 h-8 mb-4" width={0} height={0} />
         <span className="text-4xl font-bold text-gray-900">{dashboardTasks?.TODO}</span>
         <h3 className="text-sm font-semibold text-gray-500 uppercase mt-1">A Fazer</h3>
         <p className="text-xs text-gray-400">Aguardando início</p>
       </div>
       {/*  Em Andamento  */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm border-l-4 border-l-indigo-500">
-        <Image src="progress.svg" alt="" className="w-8 h-8 mb-4 text-indigo-500" />
+        <Image src="progress.svg" alt="" className="w-8 h-8 mb-4 text-indigo-500" width={0} height={0} />
         <span className="text-4xl font-bold text-gray-900">{dashboardTasks?.IN_PROGRESS}</span>
         <h3 className="text-sm font-semibold text-gray-500 uppercase mt-1">Em Andamento</h3>
         <p className="text-xs text-gray-400">Em progresso</p>
       </div>
       {/*  Concluídos  */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm border-l-4 border-l-green-500">
-        <Image src="done.svg" alt="" className="w-8 h-8 mb-4 text-green-500" />
+        <Image src="done.svg" alt="" className="w-8 h-8 mb-4 text-green-500" width={0} height={0} />
         <span className="text-4xl font-bold text-gray-900">{dashboardTasks?.DONE}</span>
         <h3 className="text-sm font-semibold text-gray-500 uppercase mt-1">Concluídos</h3>
         <p className="text-xs text-gray-400">{dashboardTasks?.concludedPercentage.toFixed(0)}% do total</p>
@@ -153,7 +153,7 @@ export default function Dashboard() {
       {/* Gráfico Setores */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
         <div className="flex items-center gap-2 mb-6">
-          <Image src="chart.svg" alt="" className="w-5 h-5 opacity-60" />
+          <Image src="chart.svg" alt="" className="w-5 h-5 opacity-60" width={0} height={0} />
           <h3 className="font-bold text-gray-700">Distribuição por status</h3>
         </div>
         <div className="flex flex-col md:flex-row items-center gap-8">
@@ -183,7 +183,7 @@ export default function Dashboard() {
       {/* Gráfico Coluna */}
       <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
         <div className="flex items-center gap-2 mb-6">
-          <Image src="chart.svg" alt="" className="w-5 h-5 opacity-60" />
+          <Image src="chart.svg" alt="" className="w-5 h-5 opacity-60" width={0} height={0} />
           <h3 className="font-bold text-gray-700">Cards por coluna</h3>
         </div>
         <div className="h-48">

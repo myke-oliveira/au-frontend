@@ -77,14 +77,14 @@ export default function Board() {
             <Link
               href="new-card"
               className="w-full py-2 flex items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-indigo-400 hover:text-indigo-500 transition-all font-medium text-sm">
-              <Image src="plus-simple.svg" alt="" className="w-4 h-4" />
+              <Image src="plus-simple.svg" alt="" className="w-4 h-4" width={0} height={0} />
               Adicionar card
             </Link>
           </div>
         </section>
 
         {/* Coluna: Em Andamento */}
-        <section id="IN_PROGRESS" className="bg-gray-100 p-4 rounded-xl min-h-[500px]">
+        <section id="IN_PROGRESS" className="bg-gray-100 p-4 rounded-xl min-h-125">
           <div className="flex items-center justify-between mb-4 px-1">
             <h3 className="font-semibold text-gray-700 uppercase text-sm tracking-wider">Em andamento</h3>
             <span className="bg-indigo-200 text-indigo-700 text-xs font-bold px-2.5 py-0.5 rounded-full">{inProgressTasks.length}</span>
@@ -98,7 +98,7 @@ export default function Board() {
         </section>
 
         {/* Coluna: Concluído */}
-        <section id="DONE" className="bg-gray-100 p-4 rounded-xl min-h-[500px]">
+        <section id="DONE" className="bg-gray-100 p-4 rounded-xl min-h-125">
           <div className="flex items-center justify-between mb-4 px-1">
             <h3 className="font-semibold text-gray-700 uppercase text-sm tracking-wider">Concluído</h3>
             <span className="bg-green-200 text-green-700 text-xs font-bold px-2.5 py-0.5 rounded-full">{doneTasks.length}</span>
